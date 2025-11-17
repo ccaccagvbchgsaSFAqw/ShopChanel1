@@ -1,0 +1,96 @@
+﻿@model IEnumerable<ShopChanel.Models.Product>
+@{
+    ViewBag.Title = "Shop";
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+    ViewBag.Active = 2;
+}
+@{
+    bool isLoggedIn = true;
+    if (string.IsNullOrWhiteSpace(User.Identity.Name))
+    {
+        isLoggedIn = false;
+    }
+}
+<section id="shop-header">
+    <h2>#stayhome</h2>
+    <p>Tiết kiệm hơn nếu có phiếu giảm giá & Có thể giảm tới 40% !</p>
+</section>
+
+@if (isLoggedIn)
+{
+    <a style="padding: 8px 16px; font-size: 20px; background: #ccc; color: #1a1a1a; position: absolute; left: 100px; border-radius: 4px; margin-top: 70px" href="~/Shop/Create">Thêm mới</a>
+}
+<section id="product-1" class="section-pd">
+    <h2>Quần Áo</h2>
+    <div class="product-container">
+
+        @foreach (var item in Model)
+        {
+            if (item.Category == 1 || item.Category == 2)
+            {
+                <div class="product">
+                    <img src="@(!string.IsNullOrEmpty(item.ImagePro) ? Url.Content(item.ImagePro) : Url.Content("~/path/to/default/image.jpg"))" alt="">
+                    <div class="des">
+                        <span>Chanel</span>
+                        <h5>@Html.DisplayFor(modelItem => item.NamePro)</h5>
+                        <h4>@Html.DisplayFor(modelItem => item.Price)&dstrok;</h4>
+                    </div>
+                    <a href="#!"><i class="fa-solid fa-cart-shopping cart"></i></a>
+                </div>
+            }
+        }
+    </div>
+</section>
+<section id="product-1" class="section-pd">
+    <h2>Túi xách</h2>
+    <div class="product-container">
+        @foreach (var item in Model)
+        {
+            if (item.Category == 3)
+            {
+                <div class="product">
+                    <img src="@Url.Content(item.ImagePro)" alt="">
+                    <div class="des">
+                        <span>Chanel</span>
+                        <h5>@Html.DisplayFor(modelItem => item.NamePro)</h5>
+                        <h4>@Html.DisplayFor(modelItem => item.Price)&dstrok;</h4>
+                    </div>
+                    <a href="#!"><i class="fa-solid fa-cart-shopping cart"></i></a>
+                </div>
+            }
+
+        }
+    </div>
+</section>
+
+@if (isLoggedIn)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Image</th>
+                <th>Category</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.NamePro)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Price)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ImagePro)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Category1.NameCate)</td>
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new { id = item.ProductID }, new { @class = "btn btn-primary btn-sm" }) |
+                        @Html.ActionLink("Details", "Details", new { id = item.ProductID }, new { @class = "btn btn-info btn-sm" }) |
+                        @Html.ActionLink("Delete", "Delete", new { id = item.ProductID }, new { @class = "btn btn-danger btn-sm" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

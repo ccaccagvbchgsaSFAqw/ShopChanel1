@@ -1,0 +1,78 @@
+﻿@model List<ShopChanel.Models.CartItem>
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+<section class="section-pd">
+    <h2>Giỏ hàng của bạn</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <p>Giỏ hàng trống. <a href="@Url.Action("Index","Shop")">Tiếp tục mua sắm</a></p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Ảnh</th>
+                    <th>Tên</th>
+                    <th>Giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    decimal total = 0;
+                    foreach (var item in Model)
+                    {
+                        var sub = item.Price * item.Quantity;
+                        total += sub;
+                <tr>
+                    <td><img src="@Url.Content(item.ImagePro)" alt="" style="width:80px;height:auto;" /></td>
+                    <td>@item.NamePro</td>
+                    <td>@item.Price.ToString("N0") @Html.Raw("&dstrok;")</td>
+                    <td>
+                        @using (Html.BeginForm("Update", "Cart", FormMethod.Post, new { @class = "form-inline" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            @Html.Hidden("productId", item.ProductID)
+                            <input type="number" name="quantity" value="@item.Quantity" min="0" style="width:70px" class="form-control" />
+                            <button type="submit" class="btn btn-sm btn-primary" style="margin-left:6px">Cập nhật</button>
+                        }
+                    </td>
+                    <td>@sub.ToString("N0") @Html.Raw("&dstrok;")</td>
+                    <td>
+                        @using (Html.BeginForm("Remove", "Cart", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            @Html.Hidden("productId", item.ProductID)
+                            <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                        }
+                    </td>
+                </tr>
+                    }
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" class="text-right"><strong>Tổng:</strong></td>
+                    <td><strong>@(Model.Sum(i => i.Price * i.Quantity).ToString("N0")) @Html.Raw("&dstrok;")</strong></td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div style="display:flex;gap:10px">
+            @using (Html.BeginForm("Clear", "Cart", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-warning">Xóa tất cả</button>
+            }
+            <a class="btn btn-secondary" href="@Url.Action("Index","Shop")">Tiếp tục mua sắm</a>
+            <a class="btn btn-success" href="@Url.Action("Checkout","Order")">Thanh toán</a>
+        </div>
+    }
+</section>

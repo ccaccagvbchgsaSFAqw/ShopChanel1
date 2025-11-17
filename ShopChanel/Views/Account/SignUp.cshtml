@@ -1,0 +1,33 @@
+﻿@model ShopChanel.Models.Account
+
+@{
+    ViewBag.Title = "SignUp";
+    Layout = null;
+}
+
+<link href="~/Content/login.css" rel="stylesheet" />
+
+<div class="center">
+    <h1>SignUp</h1>
+    <form method="post">
+        <div class="txt_field">
+            @Html.EditorFor(model => model.UserName, new { htmlAttributes = new { @type = "text", @required = "required" } })
+            <span></span>
+            <label>Username</label>
+        </div>
+        <div class="txt_field">
+            @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @type = "text", @required = "required" } })
+            <span></span>
+            <label>Email</label>
+        </div>
+        <div class="txt_field">
+            @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @type = "password", @required = "required" } })
+            <span></span>
+            <label>Password</label>
+        </div>
+        <input type="submit" value="SignUp">
+        <div class="signup_link">
+            Đã có tài khoản ? <a href="~/Account/Login">Login</a>
+        </div>
+    </form>
+</div>
